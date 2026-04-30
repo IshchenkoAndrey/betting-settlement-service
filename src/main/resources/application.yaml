@@ -1,0 +1,54 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: betting-settlement-service
+
+  datasource:
+    url: jdbc:h2:mem:betting-settlement-db;
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+#    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: betting-settlement-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.trusted.packages: 'com.sportygroup.bettingsettlement.*'
+        spring.json.value.default.type: 'com.sportygroup.bettingsettlement.infrastructure.kafka.message.EventOutcomeMessage'
+    producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+    listener:
+      ack-mode: manual
+
+app:
+  kafka:
+    topic:
+      event-outcomes: event-outcome-topic
+    consumer:
+      group-id: betting-settlement-group
+  outbox:
+    publish-delay-ms: 10_000
+    batch-size: 100
+    destination-topic: bet-settlements

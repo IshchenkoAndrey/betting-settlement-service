@@ -1,0 +1,39 @@
+###
+
+# curl -X POST http://localhost:8080/event-outcomes
+#  -H "Content-Type: application/json"
+#  -d '{
+#    "eventId": 1001,
+#    "eventName": "Real Madrid vs Barca",
+#    "eventWinnerId": 10
+#  }'
+POST http://localhost:8080/event-outcomes
+Content-Type: application/json
+
+{
+  "eventId": 1001,
+  "eventName": "Atletico Madrid vs Arsenal",
+  "eventWinnerId": 10
+}
+
+###
+
+# curl -X POST http://localhost:8080/event-outcomes
+#  -H "Content-Type: application/json"
+#  -d '{
+#    "eventId": 1002,
+#    "eventName": "Bayern vs PSG",
+#    "eventWinnerId": 30
+#  }'
+POST http://localhost:8080/event-outcomes
+Content-Type: application/json
+
+{
+  "eventId": 1002,
+  "eventName": "Bayern vs PSG",
+  "eventWinnerId": 30
+}
+
+###
+
+
