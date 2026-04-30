@@ -1,0 +1,18 @@
+# Build
+target/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
